@@ -16,7 +16,6 @@ requires 'XML::Twig';
 requires 'YAML::PP';
 
 on test => sub {
-    requires 'Path::Tiny';
     requires 'Test::Exception';
     requires 'Test::More';
 };

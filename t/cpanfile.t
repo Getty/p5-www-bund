@@ -96,6 +96,19 @@ for my $requirement ( @test ) {
         "$requirement->[0] is a declared prerequisite for the tests" );
 }
 
+# The other direction: every prerequisite the cpanfile declares is one of the
+# libraries above. A prerequisite that nothing loads is installed for nothing.
+my %loaded_runtime = map { $_ => 1 } map { @$_ } @runtime;
+my %loaded_test    = map { $_ => 1 } map { @$_ } @test;
+
+for my $module ( @{ $order{runtime} || [] } ) {
+    ok( $loaded_runtime{$module}, "$module is loaded by the code" );
+}
+
+for my $module ( @{ $order{test} || [] } ) {
+    ok( $loaded_test{$module}, "$module is loaded by the tests" );
+}
+
 # The cpanfile lists its prerequisites alphabetically, case-insensitively:
 # otherwise LWP::Protocol::https would stand before Log::Any.
 sub sort_modules { sort { lc $a cmp lc $b } @_ }
