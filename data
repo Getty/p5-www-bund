@@ -1,0 +1,50 @@
+---
+claimed_at: 2026-12-04T10:54:19Z
+claimed_by: ct-1204
+class: standard
+completed: 2026-12-04T10:54:19Z
+created: 2026-12-04T09:01:36Z
+id: 31
+priority: high
+started: 2026-12-04T10:54:19Z
+status: done
+tags:
+- cpantesters
+- tests
+title: '0.002 CPAN Testers: the FAIL reports of WWW-Bund 0.002'
+updated: 2026-12-04T10:54:19Z
+---
+
+WWW-Bund 0.002 on CPAN Testers (2026-12-04): 136 FAIL, 231 PASS. The causes below are grouped by the first failing file and its first message; they are leads, not findings.
+
+Groups (count, first failing file :: first message; perl/OS):
+135x t/00-load.t :: at t/00-load.t line 57.
+     5.14.4/freebsd, 5.16.3/darwin, 5.16.3/linux, 5.18.4/linux(2), 5.20.2/freebsd, 5.20.3/linux, 5.22.4/linux(2), 5.24.2/freebsd, 5.24.4/linux(2), 5.26.0/solaris, 5.26.1/solaris(2), 5.26.2/darwin, 5.26.2/solaris(2), 5.26.3/linux, 5.26.3/solaris(2), 5.28.0/solaris(2), 5.28.1/solaris(2), 5.28.2/solaris(2),
+  1x t/00-load.t :: Backslash found where operator expected at …/WWW/Bund/Registry.pm line 79, near "lc($_->{id}) =~ /\"
+     5.8.9/freebsd
+
+Coordinator's reading: t/00-load.t (135x): XML::Twig was missing from the cpanfile and is declared on main now: confirm. perl 5.8.9 (1x): Registry.pm does not compile; declare the real minimum perl.
+
+Commits on main since 0.002 that touch a failing test file (may already cover a cause; confirm against the reports):
+t/cli.t
+  3259053 Reject missing required query params before the API call (k1)
+t/caller.t
+  df92f67 Mask the token from the environment in log lines and errors (k17)
+  37e5cfc Consult the rate limit only on a cache miss (k16)
+t/response.t
+  c420b20 Decode raw responses so umlauts arrive as text (k19)
+  877a7b1 Hand the response body over as bytes (k18)
+
+Done: every cause either fixed here (test red before, green after) or shown to be fixed on main already (name the commit) or a genuine platform limit (skip with reason, only there). Full suite green.
+
+2026-12-04 09:30 WIP Ursache 1 (135x t/00-load.t, Can't locate XML/Twig.pm): bestätigt und auf main schon behoben. Zwei Berichte ganz gelesen (4209a45c 5.26.3/solaris, 634131c2 5.16.3/linux): die Prereq-Liste von 0.002 nennt XML::Twig nicht, git show 0.002:cpanfile auch nicht. Auf main deklariert seit d89ab9e (k9), festgehalten von t/cpanfile.t aus 37c5923 (k29): gegen das 0.002-cpanfile und gegen main-cpanfile ohne XML::Twig rot ('not ok 11 - XML::Twig is a declared prerequisite'), gegen main grün. Mit ausgeblendetem XML::Twig (@INC-Hook) fallen in t/00-load.t genau die Tests 1, 3, 12, 21 wie in den Berichten. Kein Commit nötig.
+
+2026-12-04 09:32 WIP Ursache 2 (1x 5.8.9, Registry.pm kompiliert nicht): Bericht a49f00fc ganz gelesen, alle lib-Module scheitern am defined-or (//). 0.002 lief auf 5.10.1/freebsd grün (PASS 104d7cf8). Am Code von main gefunden: Cache.pm importiert make_path aus File::Path (erst ab perl 5.10.1 im Core, 5.10.0 hat File::Path 2.04), t/template_endpoints.t:33 nutzt s///r (perl 5.14). Plan: cpanfile requires perl 5.010001, das eine s///r im Test 5.10-tauglich schreiben statt den Boden für eine Testzeile auf 5.14 zu heben. t/cpanfile.t prüft die Deklaration (rot gegen das jetzige cpanfile). Container-Läufe (perlver, perl:5.10, perl:5.8) warten auf einen loadguard-Slot.
+
+2026-12-04 10:00 WIP Ursache 2, gemessen: perlver (Container perl:5.40) über lib/bin/t: Syntax-Boden v5.10.0 (//), einzig t/template_endpoints.t:33 5.013002 (s///r). perl:5.8-Container (5.8.9) mit Stub-Deps: 8 Module scheitern am //, mit genau der Meldung des Berichts (Registry.pm 'Backslash found where operator expected near lc($_->{id}) =~ /\'). perl:5.10-Container (5.10.1), alter Baum: t/template_endpoints.t 'syntax error near s/\.ya?ml\z//r'. Dazu Cache.pm: make_path aus File::Path, erst ab 5.10.1 im Core (5.10.0: File::Path 2.04). Entscheidung: requires perl 5.010001 im cpanfile, die eine s///r-Zeile 5.10-tauglich umgeschrieben (sonst wäre der Boden für eine Testzeile 5.14). Hinweis: die heutigen Getopt::Long::Descriptive (>=0.110) und Sub::Exporter (>=0.991), über MooX::Options, verlangen selbst 5.012; das ist deren deklarierter Boden, unsere Deklaration bleibt beim Boden unseres Codes. Der 5.10.1-Lauf mit GLD 0.109 / Sub::Exporter 0.990 läuft.
+
+2026-12-04 10:39 Ursache 2 behoben: f50cc13 'Declare perl 5.10.1 as the minimum version (k31)' auf ct-1204. cpanfile requires perl 5.010001; t/cpanfile.t prüft die Deklaration (rot ohne Deklaration und rot bei 5.010, grün mit 5.010001); t/template_endpoints.t ohne s///r (auf 5.10.1 vorher 'syntax error near s/\.ya?ml\z//r'). Belegt: volle Suite perl:5.10-Container (5.10.1) PASS, 27 Dateien/2504 Tests (Deps gepinnt: Getopt::Long::Descriptive 0.109, Sub::Exporter 0.990, Data::OptList 0.113, deren neuere Versionen verlangen 5.012); lokal perl 5.40 PASS, 27/2504, t/integration.t übersprungen (live, opt-in). dzil build: META perl 5.010001, Makefile.PL use 5.010001/MIN_PERL_VERSION; das gebaute Makefile.PL stoppt auf 5.8.9 mit 'Perl v5.10.1 required' (NA statt FAIL). Ursache 1 (XML::Twig) war schon auf main behoben: d89ab9e (k9), Test 37c5923 (k29).
+
+2026-12-04 10:39 Also found: (1) Path::Tiny steht als Test-Prereq im cpanfile, wird aber von keiner Datei unter t/, lib/, bin/ geladen. (2) Auf perl 5.10.1 (Test::More 0.92) warnt t/cli_empty_positional.t:108 'uninitialized value in pattern match' (unlike auf undef), der Test besteht. (3) Mit den heutigen CPAN-Versionen ist WWW::Bund auf 5.10.1 nicht installierbar: MooX::Options -> Getopt::Long::Descriptive >=0.110 / Sub::Exporter >=0.991 / Data::OptList >=0.114 verlangen 5.012; deren eigener Boden, deshalb nicht ins cpanfile übernommen.
+
+2026-12-04 10:52 Auf Wunsch des Koordinators: Also found (1) erledigt, 43be56d 'Drop the unused Path::Tiny test prerequisite (k31)'. cpanfile ohne Path::Tiny in der Testphase; t/cpanfile.t prüft jetzt auch die Gegenrichtung (jede deklarierte Prereq steht in der Liste dessen, was Code bzw. Tests laden). Rot vorher: 'not ok 37 - Path::Tiny is loaded by the tests', grün danach (40 Tests). Volle Suite offline grün auf perl 5.40: 27 Dateien, 2520 Tests, t/integration.t übersprungen (live, opt-in). Kein Changes-Eintrag: Test-Prereqs sind in Changes nicht eigens erwähnt.
