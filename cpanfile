@@ -1,3 +1,5 @@
+requires 'perl', '5.010001';
+
 requires 'File::ShareDir';
 requires 'File::ShareDir::ProjectDistDir';
 requires 'HTTP::Request';

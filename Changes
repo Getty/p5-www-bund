@@ -1,6 +1,9 @@
 Revision history for WWW-Bund
 
 {{$NEXT}}
+  - The minimum perl is declared as 5.10.1: an older perl stops the
+    installation with a clear message instead of failing to compile the
+    modules
   - The prerequisites in the cpanfile are listed alphabetically
   - The test suite reads the cpanfile, so a library the code loads but the
     cpanfile does not name fails the suite

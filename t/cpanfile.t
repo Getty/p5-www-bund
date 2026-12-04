@@ -18,13 +18,18 @@ plan skip_all => 'cpanfile is not part of the distribution' unless -f $cpanfile;
 open my $fh, '<', $cpanfile or die "cannot read $cpanfile: $!";
 my %requires;    # phase => { module => 1 }
 my %order;       # phase => [ modules in the order of the cpanfile ]
+my $perl;        # the minimum perl of the runtime phase, if one is declared
 my $phase = 'runtime';
 while ( my $line = <$fh> ) {
     if ( $line =~ /^\s*on\s+(\w+)\s*=>\s*sub\s*\{/ ) {
         $phase = $1;
         next;
     }
-    next unless $line =~ /^\s*requires\s+'([^']+)'/;
+    next unless $line =~ /^\s*requires\s+'([^']+)'(?:\s*(?:,|=>)\s*'([^']*)')?/;
+    if ( $1 eq 'perl' ) {    # the interpreter, not a module
+        $perl = $2 if $phase eq 'runtime';
+        next;
+    }
     $requires{$phase}{$1} = 1;
     push @{ $order{$phase} }, $1;
 }
@@ -67,6 +72,19 @@ my @test = (
 # test phase alone is not installed when the distribution is applied. A test
 # prerequisite may stand in the test phase or in the runtime phase, because the
 # runtime phase is installed in any case.
+
+# The code uses the defined-or operator (//), which perl 5.8 does not parse:
+# Registry.pm, Auth.pm and the other modules fail to compile there. Cache.pm
+# imports make_path from File::Path, which perl ships from 5.10.1 on; the
+# File::Path of perl 5.10.0 does not export it. The cpanfile names the perl the
+# code needs, so an older perl is not offered the distribution instead of
+# failing its tests.
+
+ok( defined $perl, 'the minimum perl is declared' );
+SKIP: {
+    skip 'no minimum perl declared', 1 unless defined $perl;
+    cmp_ok( $perl, '>=', 5.010001, 'the minimum perl is at least 5.10.1' );
+}
 
 for my $requirement ( @runtime ) {
     ok( scalar( grep { $runtime->{$_} } @$requirement ),

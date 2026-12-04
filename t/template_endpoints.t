@@ -30,7 +30,8 @@ sub template_names {
     my ($language) = @_;
     my $dir = File::Spec->catdir($share, 'templates', $language);
     opendir my $dh, $dir or die "cannot read $dir: $!";
-    my @names = sort map { s/\.ya?ml\z//r } grep { /\.ya?ml\z/ } readdir $dh;
+    my @names = sort map { ( my $name = $_ ) =~ s/\.ya?ml\z//; $name }
+        grep { /\.ya?ml\z/ } readdir $dh;
     closedir $dh;
     return @names;
 }
