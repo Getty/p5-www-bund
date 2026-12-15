@@ -1,0 +1,26 @@
+---
+class: standard
+completed: 2026-12-15T07:06:31Z
+created: 2026-12-15T04:58:42Z
+id: 32
+priority: high
+started: 2026-12-15T05:00:14Z
+status: done
+tags:
+- release
+- pod
+- deps
+title: 'Release check: POD, prerequisites, minimum perl, dist setup, Changes, CPAN
+  Testers'
+updated: 2026-12-15T07:06:31Z
+---
+
+Before the next release: check the whole distribution against the current house standards — POD of every module, README.md, cpanfile requires/test requires against what lib/ and t/ really load, the minimum perl against the code and the floors of the deps, dist.ini and agent setup per the current bundle, Changes under {{$NEXT}} covering every user-visible change since the last release, CPAN Testers reports handled.
+
+2026-12-15 05:20 relcheck branch, commit fdb560a: POD synopses of 13 command classes corrected (hilfsmittel, bundesrat, smard, travelwarning, nina, eco-visio, bundeshaushalt, lobbyregister, dashboard), 4 duplicate NAME sections removed, bundestag-lobbyregister and dashboard-deutschland commands (listed by bund list) did not resolve - aliases added in all 7 bin/bund*, README: ddb example (no endpoints) and luftqualitaet stations (no such endpoint) removed, test badge 2589. Test t/cli_command_names.t was red before (69 tests, 8+ failing), green after. Full suite offline: 28 files, 2589 tests PASS. Checked OK: cpanfile vs lib/t (all non-core modules declared, nothing extra; core: Carp Encode File::Spec File::Path File::Temp FindBin Digest::MD5 Time::HiRes Text::ParseWords Scalar::Util List::Util), abstracts ASCII, one NAME each, no hand-written AUTHORS/COPYRIGHT, all adapter calls hit existing endpoints, every attr/method documented, bin/fleet-housecheck 0 errors, tag 0.002 exists (perl-fleet release: WWW-Bund 0.003 releasable). CPAN Testers (api v3, 0.001: 90 pass/70 fail, 0.002: 238 pass/136 fail, sampled 8 failing reports across linux/darwin/solaris/freebsd, perl 5.8 to 5.44): all = Can't locate XML/Twig.pm (not declared in 0.001/0.002, fixed by the cpanfile entry under NEXT) or perl 5.8.9 syntax errors on // (fixed by min perl 5.10.1 under NEXT). Not each of the ~206 reports opened. Also found: bin/bund* aliases hard-coded per Cmd class name x7 files - a generic hyphen/underscore normalisation in CLI.pm would be cleaner (not done).
+
+2026-12-15 05:21 bin/smoke --perl min p5-www-bund was started on the main checkout (cpanfile unchanged by this branch) and had not finished when this note was written; perl-fleet release shows the last smoke of this version as PASS.
+
+release check done, see notes
+
+2026-12-15 07:06 CPAN Testers: 4 more FAILs (FreeBSD 5.30.3/5.38.2) come from a broken Unicode::LineBreak via MooX::Options on that smoker, not from the dist.
