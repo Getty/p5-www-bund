@@ -8,9 +8,7 @@ use MooX::Options protect_argv => 0;
 
 =head1 SYNOPSIS
 
-    bund smard chart-data       # Chart data
-    bund smard filter-copy      # Filter options
-    bund smard indices          # Available indices
+    bund smard indices FILTER REGION RESOLUTION   # Available time stamps
 
 =head1 DESCRIPTION
 

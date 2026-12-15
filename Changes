@@ -1,6 +1,12 @@
 Revision history for WWW-Bund
 
 {{$NEXT}}
+  - The bundestag-lobbyregister and dashboard-deutschland commands can be
+    called under the id that `bund list` shows, with a hyphen or an
+    underscore
+  - The SYNOPSIS of the command classes names only commands that exist;
+    the README no longer shows a station list that the air quality API does
+    not offer and no longer advertises a ddb command
   - The minimum perl is declared as 5.10.1: an older perl stops the
     installation with a clear message instead of failing to compile the
     modules

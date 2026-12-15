@@ -9,7 +9,7 @@ use MooX::Options protect_argv => 0;
 =head1 SYNOPSIS
 
     bund dashboard-deutschland indicators   # List indicators
-    bund dashboard-deutschland data         # Get indicator data
+    bund dashboard-deutschland get          # Get the dashboard data
 
 =head1 DESCRIPTION
 

@@ -8,7 +8,7 @@ use MooX::Options protect_argv => 0;
 
 =head1 SYNOPSIS
 
-    bund bundeshaushalt haushalt   # Federal budget data
+    bund bundeshaushalt budget-data 2024 income   # Federal budget, income side
 
 =head1 DESCRIPTION
 

@@ -12,10 +12,6 @@ sub api_id { 'marktstammdaten' }
 
 1;
 
-=head1 NAME
-
-WWW::Bund::CLI::Cmd::Marktstammdaten - Energy market master data command
-
 =head1 SYNOPSIS
 
   bund marktstammdaten strom-erzeugung

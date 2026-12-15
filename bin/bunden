@@ -18,6 +18,10 @@ my %aliases = (
     'pegel_online' => 'pegel',
     'eco-visio' => 'ecovisio',
     'eco_visio' => 'ecovisio',
+    'bundestag-lobbyregister' => 'bundestaglobbyregister',
+    'bundestag_lobbyregister' => 'bundestaglobbyregister',
+    'dashboard-deutschland' => 'dashboarddeutschland',
+    'dashboard_deutschland' => 'dashboarddeutschland',
 );
 
 for my $i (0 .. $#ARGV) {

@@ -8,8 +8,8 @@ use MooX::Options protect_argv => 0;
 
 =head1 SYNOPSIS
 
-    bund bundesrat sessions        # List sessions
-    bund bundesrat documents       # List documents
+    bund bundesrat termine         # Dates of the plenary sessions
+    bund bundesrat mitglieder      # Members of the Bundesrat
 
 =head1 DESCRIPTION
 

@@ -8,7 +8,7 @@ use MooX::Options protect_argv => 0;
 
 =head1 SYNOPSIS
 
-    bund bundestag-lobbyregister list   # List registered lobbyists
+    bund bundestag-lobbyregister search   # Search the lobby register
 
 =head1 DESCRIPTION
 

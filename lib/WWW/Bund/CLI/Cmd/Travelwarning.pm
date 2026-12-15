@@ -8,8 +8,8 @@ use MooX::Options protect_argv => 0;
 
 =head1 SYNOPSIS
 
-    bund travelwarning list              # List all warnings
-    bund travelwarning country CODE      # Warning for country
+    bund travelwarning warnings          # List all warnings
+    bund travelwarning warning ID        # Warning by content id
 
 =head1 DESCRIPTION
 

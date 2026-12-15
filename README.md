@@ -3,7 +3,7 @@
 **Perl CLI client and library for German federal APIs** ([bund.dev](https://bund.dev))
 
 [![CPAN Version](https://img.shields.io/cpan/v/WWW-Bund.svg)](https://metacpan.org/pod/WWW::Bund)
-[![Tests](https://img.shields.io/badge/tests-2444%20passing-success)](t/)
+[![Tests](https://img.shields.io/badge/tests-2589%20passing-success)](t/)
 [![APIs](https://img.shields.io/badge/APIs-20%2F31-blue)](#api-roadmap)
 [![Languages](https://img.shields.io/badge/languages-7-green)](#supported-languages)
 [![POD](https://img.shields.io/badge/POD-100%25-success)](#)
@@ -134,7 +134,7 @@ $ bund travelwarning warnings
 ### 🏛️ Bundesrat members
 
 ```bash
-$ bund bundesrat mitglieder renderXml
+$ bund bundesrat mitglieder
 ---
 list:
   employee:
@@ -202,13 +202,10 @@ $ bund -o json hilfsmittel tree 1
 ### 🌫️ Air quality (Umweltbundesamt)
 
 ```bash
-$ bund luftqualitaet stations
-STATION                    STADT                NETZWERK
-----------------------------------------------------------
-Berlin-Charlottenburg      Berlin               UBA
-Dresden-Bergstraße         Dresden              UBA
-Hamburg-Sternschanze       Hamburg              UBA
-München-Landshuter Allee   München              UBA
+$ bund luftqualitaet stationsettings
+row  station setting id  station setting name  station setting shortname
+------------------------------------------------------------------------
+1    1                   urban area            urban
 ...
 
 $ bund luftqualitaet components
@@ -238,21 +235,8 @@ data:
 ...
 ```
 
-### 📚 Deutsche Digitale Bibliothek
-
-```bash
-$ bund ddb search Goethe
----
-numberOfResults: 125847
-results:
-  - title: 'Faust. Eine Tragödie'
-    subtitle: 'von Johann Wolfgang von Goethe'
-    thumbnail: 'https://...'
-  ...
-```
 
 ---
-
 ## 🌍 Supported Languages
 
 **7 languages with complete translations:**

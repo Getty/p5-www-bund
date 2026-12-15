@@ -12,10 +12,6 @@ sub api_id { 'pflanzenschutzmittelzulassung' }
 
 1;
 
-=head1 NAME
-
-WWW::Bund::CLI::Cmd::Pflanzenschutzmittelzulassung - Plant protection products command
-
 =head1 SYNOPSIS
 
   bund pflanzenschutzmittelzulassung mittel

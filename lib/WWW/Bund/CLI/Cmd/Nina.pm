@@ -9,8 +9,8 @@ use MooX::Options protect_argv => 0;
 =head1 SYNOPSIS
 
     bund nina                          # Show help
-    bund nina dashboard ARS            # Warnings by region
-    bund nina warning IDENTIFIER       # Specific warning
+    bund nina warnings ARS             # Warnings by region
+    bund nina warning-json IDENTIFIER  # Specific warning
     bund nina mapdata-katwarn          # KATWARN map data
     bund nina mapdata-mowas            # MOWAS map data
     bund nina version                  # API version

@@ -8,8 +8,8 @@ use MooX::Options protect_argv => 0;
 
 =head1 SYNOPSIS
 
-    bund hilfsmittel search QUERY   # Search medical aids
-    bund hilfsmittel categories     # List categories
+    bund hilfsmittel produkte       # List all products
+    bund hilfsmittel tree LEVEL     # Directory tree down to a level
 
 =head1 DESCRIPTION
 

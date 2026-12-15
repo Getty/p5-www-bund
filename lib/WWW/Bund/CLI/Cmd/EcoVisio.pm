@@ -8,8 +8,8 @@ use MooX::Options protect_argv => 0;
 
 =head1 SYNOPSIS
 
-    bund eco-visio sites    # List bicycle counter sites
-    bund eco-visio data     # Get counter data
+    bund eco-visio counters ID   # List the bicycle counters of an organisation
+    bund eco-visio data ID        # Get counter data
 
 =head1 DESCRIPTION
 

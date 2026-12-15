@@ -12,10 +12,6 @@ sub api_id { 'luftqualitaet' }
 
 1;
 
-=head1 NAME
-
-WWW::Bund::CLI::Cmd::Luftqualitaet - Air quality data command
-
 =head1 SYNOPSIS
 
   bund luftqualitaet components

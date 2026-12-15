@@ -12,10 +12,6 @@ sub api_id { 'abfallnavi' }
 
 1;
 
-=head1 NAME
-
-WWW::Bund::CLI::Cmd::Abfallnavi - Waste collection schedule command
-
 =head1 SYNOPSIS
 
   bund abfallnavi orte aachen
