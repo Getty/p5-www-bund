@@ -1,71 +1,30 @@
 Revision history for WWW-Bund
 
 {{$NEXT}}
+  - Requires perl 5.10.1 and XML::Twig; the prerequisites in the cpanfile are
+    alphabetical, and the test suite fails on a library the code loads but
+    the cpanfile does not name.
   - The bundestag-lobbyregister and dashboard-deutschland commands can be
-    called under the id that `bund list` shows, with a hyphen or an
-    underscore
-  - The SYNOPSIS of the command classes names only commands that exist;
-    the README no longer shows a station list that the air quality API does
-    not offer and no longer advertises a ddb command
-  - The minimum perl is declared as 5.10.1: an older perl stops the
-    installation with a clear message instead of failing to compile the
-    modules
-  - The prerequisites in the cpanfile are listed alphabetically
-  - The test suite reads the cpanfile, so a library the code loads but the
-    cpanfile does not name fails the suite
-  - The catalog counts are complete in the README and in the POD of the
-    registry: 31 registered APIs, 115 endpoints across 20 of them, 11 APIs
-    without endpoints
-  - The eco-visio endpoints are documented as answering nothing that can be
-    rendered at the moment; the raw answer of the API is shown
-  - Only the templates that belong to an endpoint of the distribution are
-    shipped; the leftovers of renamed endpoints and the templates of the API
-    without an endpoint are gone
-  - An answer that is a web page instead of XML is reported as such, instead
-    of failing with a parser error
-  - An empty positional argument keeps its place in the CLI, so a query
-    parameter can be sent with an empty value
-  - A response that is delivered as text/plain is read correctly: the HTTP
-    transport hands the body over as bytes, so JSON, XML and plain text with
-    German umlauts are decoded instead of dying or arriving as mojibake
-  - The token an API takes from the environment is masked in log lines and in
-    error messages; it is no longer written out in clear text
-  - A cached response no longer consumes the rate limit: only a request that
-    actually goes out to an API counts against its quota
-  - The ladestationen endpoint is enabled again with fixed GeoJSON query
-    defaults and an optional LADESTATIONEN_TOKEN
-  - XML::Twig is declared as a prerequisite; the XML parser uses it
-  - The bundeshaushalt command reports a missing required parameter (year,
-    account) before the call instead of passing the API's HTTP 400 through
-  - The {region} placeholder of the abfallnavi endpoints is substituted into
-    the base URL; an offline regression test locks it in
-  - The marktstammdaten data endpoints are called with GET and their filter
-    parameters; a regression test locks it in
-  - The hilfsmittel endpoints render their templates (type, columns, fields)
-    instead of falling back to a raw YAML dump; the idOrganisme parameter of
-    eco_visio_data is corrected
-  - The hilfsmittel_produkte endpoint takes no filter parameter: the API
-    ignores them and answers with the full list of products
-  - The API, endpoint and template counts in README, WWW::Bund, CLI::Formatter
-    and Registry again match the shipped data
-  - The pflanzenschutzmittelzulassung endpoints render their templates instead
-    of falling back to a raw YAML dump; eleven of the thirteen luftqualitaet
-    endpoints render their templates as well, airquality and meta keep the
-    YAML fallback, their shape has no flat header row
-  - Add a keyed matrix template type, for data that arrives as a header row
-    with numbered rows
-  - The Bundesrat endpoints ask for the XML view of the site, so the answer
-    is XML and not the HTML page of the website
-  - The ten Bundesrat endpoints render their templates instead of falling back
-    to a raw YAML dump
-  - The SMARD endpoints render their templates instead of falling back to a
-    raw YAML dump; a table cell that holds a nested value shows it as JSON
-    instead of leaving the cell empty
-  - The Ladestationen and the federal budget render their templates instead
-    of falling back to a raw YAML dump
-  - The formatter finds a template that is named .yaml as well; the
-    placeholder files that only reported "no data" are removed, so an
-    endpoint without a template keeps the honest YAML output
+    called under the id `bund list` shows, with a hyphen or an underscore.
+    An empty positional argument keeps its place, so a query parameter can be
+    sent with an empty value.
+  - Most endpoints render their templates instead of a raw YAML dump:
+    Bundesrat, SMARD, Ladestationen, federal budget, hilfsmittel,
+    pflanzenschutzmittelzulassung and eleven of the thirteen luftqualitaet
+    endpoints. A new keyed matrix template type covers header rows with
+    numbered rows; an endpoint without a template keeps the YAML output.
+  - Endpoint fixes: the Bundesrat endpoints ask for the XML view of the site,
+    the abfallnavi `{region}` placeholder is substituted into the base URL,
+    marktstammdaten is called with GET and its filters, ladestationen is
+    enabled again (optional `LADESTATIONEN_TOKEN`), bundeshaushalt reports a
+    missing year or account before the call.
+  - A response delivered as text/plain is decoded correctly, an answer that
+    is a web page instead of XML is reported as such, and the token an API
+    takes from the environment is masked in log lines and error messages.
+  - A cached response no longer counts against the rate limit.
+  - Only the templates that belong to an endpoint are shipped.
+  - The README, the SYNOPSIS of the command classes and the registry POD
+    match the shipped APIs, endpoints and commands.
 
 0.002     2026-02-19 22:57:28Z
 
