@@ -1,9 +1,9 @@
 Revision history for WWW-Bund
 
 {{$NEXT}}
-  - Requires perl 5.10.1 and XML::Twig; the prerequisites in the cpanfile are
-    alphabetical, and the test suite fails on a library the code loads but
-    the cpanfile does not name.
+  - Requires perl 5.012, MooX::Cmd 1.002 and XML::Twig; the prerequisites in
+    the cpanfile are alphabetical, and the test suite fails on a library the
+    code loads but the cpanfile does not name.
   - The bundestag-lobbyregister and dashboard-deutschland commands can be
     called under the id `bund list` shows, with a hyphen or an underscore.
     An empty positional argument keeps its place, so a query parameter can be

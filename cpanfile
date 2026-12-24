@@ -1,4 +1,4 @@
-requires 'perl', '5.010001';
+requires 'perl', '5.012';
 
 requires 'File::ShareDir';
 requires 'File::ShareDir::ProjectDistDir';
@@ -8,7 +8,7 @@ requires 'Log::Any';
 requires 'LWP::Protocol::https';
 requires 'LWP::UserAgent';
 requires 'Moo';
-requires 'MooX::Cmd';
+requires 'MooX::Cmd', '1.002';
 requires 'MooX::Options';
 requires 'namespace::clean';
 requires 'URI::Escape';
