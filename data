@@ -1,0 +1,17 @@
+---
+class: standard
+completed: 2026-12-24T02:52:21Z
+created: 2026-12-24T01:57:39Z
+id: 34
+priority: high
+started: 2026-12-24T01:59:02Z
+status: done
+title: 'Client: refuse redirects'
+updated: 2026-12-24T02:52:21Z
+---
+
+Implemented with tests; prove -lr t green (29 files). Tree uncommitted; new files under t/ need git add.
+
+Credentials redacted in log and error messages; full suite green (2664). Uncommitted.
+
+Errors rethrown outside local $@ (lost before perl 5.14); CLI goes by the return value of eval. smoke 5.12 red before, PASS after; full suite green (2672). Uncommitted, new tests staged.
